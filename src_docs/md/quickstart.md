@@ -7,11 +7,11 @@ your `PATH`. From a checkout, prefix each command with `uv run`.
 
 1. Run the tool on the file:
 
-    ```bash
-    vexy-pdf3md book.pdf
-    ```
+   ```bash
+   vexy-pdf3md book.pdf
+   ```
 
-2. Read the JSON report on stdout. `"ok": true` means the conversion succeeded or was
+1. Read the JSON report on stdout. `"ok": true` means the conversion succeeded or was
    skipped.
 
 Result: `book.md` is written beside `book.pdf`.

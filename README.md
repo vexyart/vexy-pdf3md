@@ -1,6 +1,7 @@
 ---
 this_file: README.md
 ---
+
 # vexy-pdf3md
 
 **Documentation:** https://vexy.dev/vexy-pdf3md/
@@ -128,13 +129,13 @@ Measured on 123 Microsoft localization style guides (text-layer PDFs, 30–100 p
 59 in non-Latin scripts), each converted with every strategy. Only English OCR models
 were installed, so OCR ratings cover text-layer input, not scans.
 
-| Strategy | Rating | Observed |
-| --- | --- | --- |
-| markit | ★★★★☆ default | Tables, reflowed paragraphs, running headers/footers dropped. Loses 4–22% of Greek and Indic letters (conjuncts, pre-base vowels), joins hyphenated words, shows `312x90pt` image placeholders, may emit U+FFFD for fonts without Unicode maps. |
-| pymupdf | ★★★☆☆ most complete text | Keeps every mapped glyph, font-size headings, page footers, and hard line breaks. No tables. Missed inline Cyrillic runs in one Serbian guide that markit recovered. |
-| pdf22md | ★★☆☆☆ | Text equals PyMuPDF's layer, but one line per text run, no headings or tables, footers kept. Vision OCR turned Cyrillic into Latin lookalikes when routing forced OCR. |
-| tesseract | ★☆☆☆☆ on text PDFs | About 5% of words lost and 8% garbage on Latin scripts; non-Latin scripts unreadable without language packs. Only for real scans. |
-| docling | not rated | Not installed during the run: all 123 `.docling.md` files were byte-identical markit fallbacks, which prompted the sibling-fallback rule above. |
+| Strategy  | Rating                   | Observed                                                                                                                                                                                                                                        |
+| --------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| markit    | ★★★★☆ default            | Tables, reflowed paragraphs, running headers/footers dropped. Loses 4–22% of Greek and Indic letters (conjuncts, pre-base vowels), joins hyphenated words, shows `312x90pt` image placeholders, may emit U+FFFD for fonts without Unicode maps. |
+| pymupdf   | ★★★☆☆ most complete text | Keeps every mapped glyph, font-size headings, page footers, and hard line breaks. No tables. Missed inline Cyrillic runs in one Serbian guide that markit recovered.                                                                            |
+| pdf22md   | ★★☆☆☆                    | Text equals PyMuPDF's layer, but one line per text run, no headings or tables, footers kept. Vision OCR turned Cyrillic into Latin lookalikes when routing forced OCR.                                                                          |
+| tesseract | ★☆☆☆☆ on text PDFs       | About 5% of words lost and 8% garbage on Latin scripts; non-Latin scripts unreadable without language packs. Only for real scans.                                                                                                               |
+| docling   | not rated                | Not installed during the run: all 123 `.docling.md` files were byte-identical markit fallbacks, which prompted the sibling-fallback rule above.                                                                                                 |
 
 Best choice per guide: markit for 110 documents, PyMuPDF for the Greek and ten Indic
 guides where markit dropped script letters, and for two Bengali/Konkani guides whose
@@ -143,21 +144,21 @@ page; the page-share threshold above fixes that.
 
 ## Options
 
-| Option | Default | Meaning |
-| --- | --- | --- |
-| `--strategies` | `auto` | One tool, `all`, or comma-separated independent variants |
-| `--workers` | `2` | Maximum simultaneous isolated jobs, 1–64 |
-| `--timeout` | `600` | Seconds per inspection, backend attempt, or media export |
-| `--fallback` | `True` | Try alternative eligible converters |
-| `--media` | `False` | `True`/`images`, `pages`, or `False`/`none` |
-| `--overwrite` | `False` | Replace Markdown and owned generated media |
-| `--pages` | all | One-based ranges, e.g. `1-3,5`, sorted and deduplicated |
-| `--password` | empty | Password for encrypted PDFs; omitted from reports |
-| `--ocr` | `auto` | `auto`, `always`, or `never` |
-| `--lang` | `eng` | OCR language hints as ISO 639-1 or Tesseract codes, e.g. `pl,en` or `pol+eng`; shared by Tesseract, Docling, and pdf22md Vision |
-| `--dpi` | `150` | OCR and media resolution, 72–600 |
-| `--min-text-ratio` | `0.5` | Minimum retained text-layer fraction, 0–1 |
-| `--verbose` | `False` | Backend diagnostics on stderr |
+| Option             | Default | Meaning                                                                                                                         |
+| ------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `--strategies`     | `auto`  | One tool, `all`, or comma-separated independent variants                                                                        |
+| `--workers`        | `2`     | Maximum simultaneous isolated jobs, 1–64                                                                                        |
+| `--timeout`        | `600`   | Seconds per inspection, backend attempt, or media export                                                                        |
+| `--fallback`       | `True`  | Try alternative eligible converters                                                                                             |
+| `--media`          | `False` | `True`/`images`, `pages`, or `False`/`none`                                                                                     |
+| `--overwrite`      | `False` | Replace Markdown and owned generated media                                                                                      |
+| `--pages`          | all     | One-based ranges, e.g. `1-3,5`, sorted and deduplicated                                                                         |
+| `--password`       | empty   | Password for encrypted PDFs; omitted from reports                                                                               |
+| `--ocr`            | `auto`  | `auto`, `always`, or `never`                                                                                                    |
+| `--lang`           | `eng`   | OCR language hints as ISO 639-1 or Tesseract codes, e.g. `pl,en` or `pol+eng`; shared by Tesseract, Docling, and pdf22md Vision |
+| `--dpi`            | `150`   | OCR and media resolution, 72–600                                                                                                |
+| `--min-text-ratio` | `0.5`   | Minimum retained text-layer fraction, 0–1                                                                                       |
+| `--verbose`        | `False` | Backend diagnostics on stderr                                                                                                   |
 
 Timeouts apply per operation, so fallback can extend total time. POSIX timeout and
 Ctrl-C terminate the worker process group, including converter subprocesses. On Windows

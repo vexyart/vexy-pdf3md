@@ -22,23 +22,23 @@ with [Python Fire](https://github.com/google/python-fire), so:
 
 ## Arguments and options
 
-| Option | Short | Default | Meaning |
-| --- | --- | --- | --- |
-| `INPUT` / `--input` | | required | PDF file, or folder searched recursively for `.pdf` files (any case) |
-| `--output` | | beside the input | Markdown file or output folder |
-| `--strategies` | `-s` | `auto` | `auto`, `all`, or comma-separated names from `markit,pymupdf,pdf22md,tesseract,docling` |
-| `--media` | | `False` | `True` or `images`: export raster images. `pages`: render whole pages. `False` or `none`: no media |
-| `--workers` | `-w` | `2` | Maximum simultaneous jobs, 1 to 64 |
-| `--timeout` | `-t` | `600` | Seconds allowed for each inspection, converter attempt, or media export |
-| `--fallback` | `-f` | `True` | Try another converter after a failure |
-| `--overwrite` | | `False` | Replace existing Markdown and media folders this package created |
-| `--pages` | | all pages | One-based, inclusive page selection, for example `1-3,5` |
-| `--password` | | empty | Password for encrypted PDFs. Never written to reports or logs |
-| `--lang` | `-l` | `eng` | OCR language hints as ISO 639-1 or Tesseract codes, for example `pl,en` or `pol+eng` |
-| `--dpi` | `-d` | `150` | Resolution for OCR and media rendering, 72 to 600 |
-| `--ocr` | | `auto` | `auto` detects scans, `always` requires OCR, `never` uses text layers only |
-| `--min_text_ratio` | | `0.5` | Minimum share of the PDF's text layer the output must keep, 0 to 1 |
-| `--verbose` | `-v` | `False` | Print converter diagnostics to stderr |
+| Option              | Short | Default          | Meaning                                                                                            |
+| ------------------- | ----- | ---------------- | -------------------------------------------------------------------------------------------------- |
+| `INPUT` / `--input` |       | required         | PDF file, or folder searched recursively for `.pdf` files (any case)                               |
+| `--output`          |       | beside the input | Markdown file or output folder                                                                     |
+| `--strategies`      | `-s`  | `auto`           | `auto`, `all`, or comma-separated names from `markit,pymupdf,pdf22md,tesseract,docling`            |
+| `--media`           |       | `False`          | `True` or `images`: export raster images. `pages`: render whole pages. `False` or `none`: no media |
+| `--workers`         | `-w`  | `2`              | Maximum simultaneous jobs, 1 to 64                                                                 |
+| `--timeout`         | `-t`  | `600`            | Seconds allowed for each inspection, converter attempt, or media export                            |
+| `--fallback`        | `-f`  | `True`           | Try another converter after a failure                                                              |
+| `--overwrite`       |       | `False`          | Replace existing Markdown and media folders this package created                                   |
+| `--pages`           |       | all pages        | One-based, inclusive page selection, for example `1-3,5`                                           |
+| `--password`        |       | empty            | Password for encrypted PDFs. Never written to reports or logs                                      |
+| `--lang`            | `-l`  | `eng`            | OCR language hints as ISO 639-1 or Tesseract codes, for example `pl,en` or `pol+eng`               |
+| `--dpi`             | `-d`  | `150`            | Resolution for OCR and media rendering, 72 to 600                                                  |
+| `--ocr`             |       | `auto`           | `auto` detects scans, `always` requires OCR, `never` uses text layers only                         |
+| `--min_text_ratio`  |       | `0.5`            | Minimum share of the PDF's text layer the output must keep, 0 to 1                                 |
+| `--verbose`         | `-v`  | `False`          | Print converter diagnostics to stderr                                                              |
 
 ## Option details
 
@@ -78,11 +78,11 @@ named.
 
 ### `--media`
 
-| Value | Result |
-| --- | --- |
-| `False`, `none` | No media folder |
-| `True`, `images` | Each displayed raster image region is rendered to PNG |
-| `pages` | Each selected page is rendered to PNG, including vector artwork |
+| Value            | Result                                                          |
+| ---------------- | --------------------------------------------------------------- |
+| `False`, `none`  | No media folder                                                 |
+| `True`, `images` | Each displayed raster image region is rendered to PNG           |
+| `pages`          | Each selected page is rendered to PNG, including vector artwork |
 
 See [Output layout and media](output.md).
 
@@ -104,11 +104,11 @@ than one timeout.
 
 The CLI prints a JSON batch report to stdout. Diagnostics go to stderr.
 
-| Exit status | Meaning |
-| --- | --- |
-| `0` | Every output succeeded or was skipped |
-| `1` | At least one conversion failed |
-| `2` | Invalid options or input path; nothing was converted |
+| Exit status | Meaning                                              |
+| ----------- | ---------------------------------------------------- |
+| `0`         | Every output succeeded or was skipped                |
+| `1`         | At least one conversion failed                       |
+| `2`         | Invalid options or input path; nothing was converted |
 
 For exit status `2`, the report is a single line with the error:
 

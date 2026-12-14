@@ -24,10 +24,10 @@ pages and uses the text layer. Pass `--ocr=always` to OCR such a document anyway
 
 The candidate order depends on whether the document needs OCR:
 
-| Document | Order |
-| --- | --- |
-| Text layer | `markit` → `pymupdf` → `pdf22md` → `tesseract` → `docling` |
-| Needs OCR, or `--ocr=always` | `pdf22md` → `tesseract` → `docling` |
+| Document                     | Order                                                      |
+| ---------------------------- | ---------------------------------------------------------- |
+| Text layer                   | `markit` → `pymupdf` → `pdf22md` → `tesseract` → `docling` |
+| Needs OCR, or `--ocr=always` | `pdf22md` → `tesseract` → `docling`                        |
 
 With `--ocr=never`, `tesseract` is removed from the list.
 
@@ -131,13 +131,13 @@ The project measured all five strategies on 123 Microsoft localization style gui
 text-layer PDFs of 30 to 100 pages, 59 of them in non-Latin scripts. Only English OCR
 models were installed, so the OCR ratings describe text-layer input, not scans.
 
-| Strategy | Observed |
-| --- | --- |
-| `markit` | Default choice. Keeps tables, reflows paragraphs, drops running headers and footers. Lost 4–22% of Greek and Indic letters (conjuncts, pre-base vowels), joins hyphenated words, shows `312x90pt` image placeholders, may emit `U+FFFD` for fonts without Unicode maps. |
-| `pymupdf` | Most complete text. Keeps every mapped glyph, font-size headings, page footers and hard line breaks. No tables. Missed inline Cyrillic runs in one Serbian guide that markit recovered. |
-| `pdf22md` | Same text as the PyMuPDF layer, but one line per text run, no headings or tables, footers kept. When routing forced OCR, Vision turned Cyrillic into Latin lookalikes. |
-| `tesseract` | On text PDFs, about 5% of words lost and 8% garbage on Latin scripts; non-Latin scripts unreadable without language packs. Use it for real scans. |
-| `docling` | Not rated: it was not installed during the run, so every `.docling.md` file was a markit fallback. This result led to the no-sibling-fallback rule above. |
+| Strategy    | Observed                                                                                                                                                                                                                                                                |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `markit`    | Default choice. Keeps tables, reflows paragraphs, drops running headers and footers. Lost 4–22% of Greek and Indic letters (conjuncts, pre-base vowels), joins hyphenated words, shows `312x90pt` image placeholders, may emit `U+FFFD` for fonts without Unicode maps. |
+| `pymupdf`   | Most complete text. Keeps every mapped glyph, font-size headings, page footers and hard line breaks. No tables. Missed inline Cyrillic runs in one Serbian guide that markit recovered.                                                                                 |
+| `pdf22md`   | Same text as the PyMuPDF layer, but one line per text run, no headings or tables, footers kept. When routing forced OCR, Vision turned Cyrillic into Latin lookalikes.                                                                                                  |
+| `tesseract` | On text PDFs, about 5% of words lost and 8% garbage on Latin scripts; non-Latin scripts unreadable without language packs. Use it for real scans.                                                                                                                       |
+| `docling`   | Not rated: it was not installed during the run, so every `.docling.md` file was a markit fallback. This result led to the no-sibling-fallback rule above.                                                                                                               |
 
 markit gave the best result for 110 documents. PyMuPDF was better for the Greek guide
 and ten Indic guides where markit dropped letters, and for two Bengali and Konkani

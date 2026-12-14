@@ -5,20 +5,20 @@ follows one PDF through the code.
 
 ## Modules
 
-| Module | Role |
-| --- | --- |
-| `cli.py` | Fire CLI: logging setup, JSON report, exit status |
-| `converter.py` | `convert()`: builds options, plans jobs, runs them, collects attempts |
-| `models.py` | `Options`, `Attempt`, `Result`, `BatchResult`; strategy names |
-| `paths.py` | Plans input → output pairs and rejects collisions |
-| `process.py` | Starts worker processes, enforces timeouts, kills process groups |
-| `worker.py` | Worker entry point: inspect, convert or export media |
-| `inspection.py` | Page selection, scan detection, temporary page-limited PDF |
-| `selection.py` | Candidate ranking and output quality checks |
-| `backends.py` | Adapters for markit, PyMuPDF, pdf22md, Tesseract and Docling |
-| `languages.py` | Maps `--lang` codes and fetches Tesseract models |
-| `media.py` | Renders images or pages and builds the `## Media` section |
-| `publication.py` | Moves finished files into place |
+| Module           | Role                                                                  |
+| ---------------- | --------------------------------------------------------------------- |
+| `cli.py`         | Fire CLI: logging setup, JSON report, exit status                     |
+| `converter.py`   | `convert()`: builds options, plans jobs, runs them, collects attempts |
+| `models.py`      | `Options`, `Attempt`, `Result`, `BatchResult`; strategy names         |
+| `paths.py`       | Plans input → output pairs and rejects collisions                     |
+| `process.py`     | Starts worker processes, enforces timeouts, kills process groups      |
+| `worker.py`      | Worker entry point: inspect, convert or export media                  |
+| `inspection.py`  | Page selection, scan detection, temporary page-limited PDF            |
+| `selection.py`   | Candidate ranking and output quality checks                           |
+| `backends.py`    | Adapters for markit, PyMuPDF, pdf22md, Tesseract and Docling          |
+| `languages.py`   | Maps `--lang` codes and fetches Tesseract models                      |
+| `media.py`       | Renders images or pages and builds the `## Media` section             |
+| `publication.py` | Moves finished files into place                                       |
 
 ## One PDF, step by step
 
@@ -26,22 +26,22 @@ Take `vexy-pdf3md book.pdf --media`.
 
 1. **Validate.** `convert()` turns the arguments into an `Options` object. Invalid
    values raise `ValueError`; the CLI prints the error and exits with status `2`.
-2. **Plan.** `paths.plan()` resolves `book.pdf`, chooses `book.md`, and checks for
+1. **Plan.** `paths.plan()` resolves `book.pdf`, chooses `book.md`, and checks for
    collisions. The result is a list of `Job(source, output, requested)` entries.
-3. **Schedule.** A thread pool of `--workers` threads runs the jobs. The threads do
+1. **Schedule.** A thread pool of `--workers` threads runs the jobs. The threads do
    no PDF work; each one waits on worker processes.
-4. **Inspect.** A worker process runs `inspection.inspect()` and returns a profile:
+1. **Inspect.** A worker process runs `inspection.inspect()` and returns a profile:
    selected pages, character counts per page, pages that look scanned, and whether
    the document needs OCR.
-5. **Rank.** `selection.candidates()` turns the profile and options into an ordered
+1. **Rank.** `selection.candidates()` turns the profile and options into an ordered
    list of converters.
-6. **Attempt.** For each candidate, a new worker process writes `result.md` into a
+1. **Attempt.** For each candidate, a new worker process writes `result.md` into a
    temporary folder (named `.pdf3md-*`) next to `book.md`. The parent reads it and
    runs `check_quality()`. On failure the error is recorded and the next candidate is
    tried.
-7. **Media.** After a successful attempt, another worker renders the images into the
+1. **Media.** After a successful attempt, another worker renders the images into the
    temporary folder and returns the `## Media` Markdown, which is appended.
-8. **Publish.** `publication.publish()` moves the media folder into place first, then
+1. **Publish.** `publication.publish()` moves the media folder into place first, then
    the Markdown file. The Markdown is the commit point: without `--overwrite` it is
    created with a hard link, so an existing file is never replaced.
 

@@ -66,11 +66,11 @@ assert batch.ok
 
 ## `BatchResult`
 
-| Member | Type | Meaning |
-| --- | --- | --- |
-| `results` | `list[Result]` | One entry per output file |
-| `ok` | `bool` (property) | `True` when no result has status `"failed"` |
-| `to_dict()` | `dict` | The JSON report the CLI prints |
+| Member      | Type              | Meaning                                     |
+| ----------- | ----------------- | ------------------------------------------- |
+| `results`   | `list[Result]`    | One entry per output file                   |
+| `ok`        | `bool` (property) | `True` when no result has status `"failed"` |
+| `to_dict()` | `dict`            | The JSON report the CLI prints              |
 
 `to_dict()` returns:
 
@@ -86,24 +86,24 @@ assert batch.ok
 
 ## `Result`
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `input` | `str` | Absolute path of the source PDF |
-| `output` | `str` | Path of the Markdown file |
-| `requested` | `str` | Strategy requested for this job (`"auto"` or a name) |
-| `status` | `"success"`, `"failed"`, `"skipped"` | Outcome |
-| `strategy` | `str` or `None` | Converter that wrote the file; `None` if none did |
-| `attempts` | `list[Attempt]` | Every converter tried, in order |
-| `error` | `str` | Error for a failed document; empty otherwise |
+| Field       | Type                                 | Meaning                                              |
+| ----------- | ------------------------------------ | ---------------------------------------------------- |
+| `input`     | `str`                                | Absolute path of the source PDF                      |
+| `output`    | `str`                                | Path of the Markdown file                            |
+| `requested` | `str`                                | Strategy requested for this job (`"auto"` or a name) |
+| `status`    | `"success"`, `"failed"`, `"skipped"` | Outcome                                              |
+| `strategy`  | `str` or `None`                      | Converter that wrote the file; `None` if none did    |
+| `attempts`  | `list[Attempt]`                      | Every converter tried, in order                      |
+| `error`     | `str`                                | Error for a failed document; empty otherwise         |
 
 ## `Attempt`
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `strategy` | `str` | Converter name |
-| `status` | `"success"` or `"failed"` | Outcome of this attempt |
-| `seconds` | `float` | Duration, rounded to milliseconds |
-| `error` | `str` | Failure message; the password is replaced with `[redacted]` |
+| Field      | Type                      | Meaning                                                     |
+| ---------- | ------------------------- | ----------------------------------------------------------- |
+| `strategy` | `str`                     | Converter name                                              |
+| `status`   | `"success"` or `"failed"` | Outcome of this attempt                                     |
+| `seconds`  | `float`                   | Duration, rounded to milliseconds                           |
+| `error`    | `str`                     | Failure message; the password is replaced with `[redacted]` |
 
 ## `Options`
 
@@ -119,20 +119,20 @@ Options(strategies=("auto", "markit"))         # ValueError: auto must stand alo
 
 Fields and their checks:
 
-| Field | Default | Check |
-| --- | --- | --- |
-| `strategies` | `("auto",)` | Non-empty, unique names; `auto` alone |
-| `media` | `"none"` | `"none"`, `"images"` or `"pages"` |
-| `workers` | `2` | Integer, 1 to 64 |
-| `timeout` | `600` | Finite and positive |
-| `fallback` | `True` | Boolean |
-| `overwrite` | `False` | Boolean |
-| `pages` | `""` | String |
-| `password` | `""` | String; hidden from `repr()` |
-| `lang` | `"eng"` | Names at least one language |
-| `dpi` | `150` | Integer, 72 to 600 |
-| `ocr` | `"auto"` | `"auto"`, `"always"` or `"never"` |
-| `min_text_ratio` | `0.5` | 0 to 1 |
+| Field            | Default     | Check                                 |
+| ---------------- | ----------- | ------------------------------------- |
+| `strategies`     | `("auto",)` | Non-empty, unique names; `auto` alone |
+| `media`          | `"none"`    | `"none"`, `"images"` or `"pages"`     |
+| `workers`        | `2`         | Integer, 1 to 64                      |
+| `timeout`        | `600`       | Finite and positive                   |
+| `fallback`       | `True`      | Boolean                               |
+| `overwrite`      | `False`     | Boolean                               |
+| `pages`          | `""`        | String                                |
+| `password`       | `""`        | String; hidden from `repr()`          |
+| `lang`           | `"eng"`     | Names at least one language           |
+| `dpi`            | `150`       | Integer, 72 to 600                    |
+| `ocr`            | `"auto"`    | `"auto"`, `"always"` or `"never"`     |
+| `min_text_ratio` | `0.5`       | 0 to 1                                |
 
 ## `__version__`
 

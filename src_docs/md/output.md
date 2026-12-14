@@ -6,12 +6,12 @@ The output path is planned for every job before any conversion starts.
 
 ### Single PDF
 
-| `--output` | Result for `book.pdf` |
-| --- | --- |
-| not given | `book.md` beside the PDF |
-| `notes.md` | `notes.md` |
-| an existing folder `out/` | `out/book.md` |
-| anything else not ending in `.md` | error, exit status `2` |
+| `--output`                        | Result for `book.pdf`    |
+| --------------------------------- | ------------------------ |
+| not given                         | `book.md` beside the PDF |
+| `notes.md`                        | `notes.md`               |
+| an existing folder `out/`         | `out/book.md`            |
+| anything else not ending in `.md` | error, exit status `2`   |
 
 The input file must end in `.pdf` (any letter case). If the input is a symbolic link
 to a PDF, the link is resolved and the target is converted.

@@ -1,6 +1,7 @@
 ---
 this_file: PLAN.md
 ---
+
 # Remaining work
 
 - Confirm the PyPI trusted publisher for `vexy-pdf3md`. The project owner must check the GitHub repository `vexyart/vexy-pdf3md`, workflow `release.yml` and environment `pypi` in the project's Publishing settings.

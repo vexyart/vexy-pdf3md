@@ -46,13 +46,13 @@ wrote the file. `attempts` lists every converter that was tried, in order.
 `vexy-pdf3md` does not convert PDFs itself. It calls one of five converters, called
 *strategies*:
 
-| Strategy | Kind | How it is found |
-| --- | --- | --- |
-| `markit` | Text layer, column-aware | `markit` executable on `PATH` |
-| `pymupdf` | Text layer, basic blocks and headings | Always available (core dependency) |
-| `pdf22md` | macOS PDFKit text and Apple Vision OCR | `pdf22md` executable on `PATH` |
-| `tesseract` | OCR of rendered pages | `tesseract` executable on `PATH` |
-| `docling` | Layout and table reconstruction, OCR | `docling` extra installed |
+| Strategy    | Kind                                   | How it is found                    |
+| ----------- | -------------------------------------- | ---------------------------------- |
+| `markit`    | Text layer, column-aware               | `markit` executable on `PATH`      |
+| `pymupdf`   | Text layer, basic blocks and headings  | Always available (core dependency) |
+| `pdf22md`   | macOS PDFKit text and Apple Vision OCR | `pdf22md` executable on `PATH`     |
+| `tesseract` | OCR of rendered pages                  | `tesseract` executable on `PATH`   |
+| `docling`   | Layout and table reconstruction, OCR   | `docling` extra installed          |
 
 PyMuPDF is a core dependency, so a fresh install can already convert PDFs that have a
 text layer.

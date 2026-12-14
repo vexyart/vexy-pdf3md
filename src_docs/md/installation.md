@@ -31,30 +31,30 @@ The `all` extra currently installs the same set as `docling`.
 
 1. Clone the repository and enter it:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-pdf3md.git
-    cd vexy-pdf3md
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-pdf3md.git
+   cd vexy-pdf3md
+   ```
 
-2. Create the environment:
+1. Create the environment:
 
-    ```bash
-    uv sync
-    ```
+   ```bash
+   uv sync
+   ```
 
-3. Run the CLI from the checkout:
+1. Run the CLI from the checkout:
 
-    ```bash
-    uv run vexy-pdf3md --help
-    ```
+   ```bash
+   uv run vexy-pdf3md --help
+   ```
 
-4. Optional: install the checkout as a CLI that works outside the repository:
+1. Optional: install the checkout as a CLI that works outside the repository:
 
-    ```bash
-    uv tool install .
-    # or, with Docling:
-    uv tool install '.[docling]'
-    ```
+   ```bash
+   uv tool install .
+   # or, with Docling:
+   uv tool install '.[docling]'
+   ```
 
 ## Commands installed
 

@@ -1,6 +1,7 @@
 ---
 this_file: AGENTS.md
 ---
+
 # Documentation site
 
 Edit pages in `src_docs/md/` and configure the site in `src_docs/mkdocs.yml`.

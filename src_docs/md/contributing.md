@@ -3,14 +3,15 @@
 ## Set up
 
 1. Clone the repository and enter it.
-2. Create the environment with the development tools:
 
-    ```bash
-    uv sync
-    ```
+1. Create the environment with the development tools:
 
-    The `dev` dependency group adds pytest, pytest-cov, ruff, ty, hatchling and
-    hatch-vcs.
+   ```bash
+   uv sync
+   ```
+
+   The `dev` dependency group adds pytest, pytest-cov, ruff, ty, hatchling and
+   hatch-vcs.
 
 ## Run the checks
 
@@ -21,10 +22,10 @@
 `test.sh` runs, in order:
 
 1. `ruff check` on `src`, `tests` and `examples`;
-2. `ruff format --check` on the same folders;
-3. `ty check src` (with the `docling` extra, so the Docling adapter type-checks);
-4. `pytest --cov` with a coverage gate of 80%;
-5. `examples/smoke.py`.
+1. `ruff format --check` on the same folders;
+1. `ty check src` (with the `docling` extra, so the Docling adapter type-checks);
+1. `pytest --cov` with a coverage gate of 80%;
+1. `examples/smoke.py`.
 
 Arguments to `test.sh` are passed to pytest, for example `./test.sh -k languages`.
 
@@ -40,13 +41,13 @@ Tests marked `optional` need Docling and model downloads and are excluded by def
 
 ## Test layout
 
-| File | Covers |
-| --- | --- |
-| `tests/test_conversion.py` | Conversion contracts with real PDFs and isolated workers |
-| `tests/test_strategies.py` | Real converter integrations and injected converter failures |
-| `tests/test_failures.py` | Publication, process boundaries and path conflicts failing without data loss |
-| `tests/test_languages.py` | `--lang` mapping and Tesseract model handling |
-| `tests/test_release.py` | Release workflow dispatch and error handling |
+| File                       | Covers                                                                       |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| `tests/test_conversion.py` | Conversion contracts with real PDFs and isolated workers                     |
+| `tests/test_strategies.py` | Real converter integrations and injected converter failures                  |
+| `tests/test_failures.py`   | Publication, process boundaries and path conflicts failing without data loss |
+| `tests/test_languages.py`  | `--lang` mapping and Tesseract model handling                                |
+| `tests/test_release.py`    | Release workflow dispatch and error handling                                 |
 
 ## Versioning
 
@@ -84,9 +85,9 @@ The PyPI project owner must configure a GitHub trusted publisher for
 `vexyart/vexy-pdf3md`, workflow `release.yml`, environment `pypi`.
 
 1. Run `./test.sh` and push the release commit to the default branch.
-2. With the GitHub CLI authenticated for this repository, run `./publish.sh`
+1. With the GitHub CLI authenticated for this repository, run `./publish.sh`
    for the next patch version, or pass an explicit tag such as `./publish.sh v1.4.0`.
-3. Check the Release workflow in GitHub Actions. The workflow creates the tag if
+1. Check the Release workflow in GitHub Actions. The workflow creates the tag if
    needed, builds the wheel and sdist from that tag, and attaches them to the
    GitHub release. Its `pypi` job uploads the same artifacts using GitHub's OIDC identity.
 

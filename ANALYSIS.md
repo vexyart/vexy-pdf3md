@@ -1,6 +1,7 @@
 ---
 this_file: ANALYSIS.md
 ---
+
 # Source analysis and design decisions
 
 Inspected 2026-09-10. The source projects are references, not runtime dependencies.
@@ -87,11 +88,11 @@ quality checks, isolated execution, and artifact publication.
 
 ## Routing and failure contract
 
-| Input / option | Ordered automatic candidates, installed tools only |
-| --- | --- |
-| Text-layer PDF | markit, pymupdf, pdf22md, tesseract, docling |
-| Suspected scan or `ocr=always` | pdf22md, tesseract, docling |
-| `ocr=never` | text order without tesseract; pdf22md fast, Docling OCR off |
+| Input / option                 | Ordered automatic candidates, installed tools only          |
+| ------------------------------ | ----------------------------------------------------------- |
+| Text-layer PDF                 | markit, pymupdf, pdf22md, tesseract, docling                |
+| Suspected scan or `ocr=always` | pdf22md, tesseract, docling                                 |
+| `ocr=never`                    | text order without tesseract; pdf22md fast, Docling OCR off |
 
 An explicit strategy is attempted first even if unavailable, then eligible automatic
 alternatives. `fallback=False` limits each output to its first candidate.

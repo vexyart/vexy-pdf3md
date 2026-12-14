@@ -1,6 +1,7 @@
 ---
 this_file: WORK.md
 ---
+
 # Work log
 
 ## 2026-11-24 — release and planning
