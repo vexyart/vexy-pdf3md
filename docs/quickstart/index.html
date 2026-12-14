@@ -896,15 +896,13 @@
 your <code>PATH</code>. From a checkout, prefix each command with <code>uv run</code>.</p>
 <h2 id="convert-one-pdf">Convert one PDF<a aria-label="Permanent link" class="headerlink" href="#convert-one-pdf" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Run the tool on the file:</p>
+<li>Run the tool on the file:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>vexy-pdf3md<span class="w"> </span>book.pdf
 </code></pre></div>
-</li>
-<li>
-<p>Read the JSON report on stdout. <code>"ok": true</code> means the conversion succeeded or was
-   skipped.</p>
-</li>
+<ol>
+<li>Read the JSON report on stdout. <code>"ok": true</code> means the conversion succeeded or was
+   skipped.</li>
 </ol>
 <p>Result: <code>book.md</code> is written beside <code>book.pdf</code>.</p>
 <p>If <code>book.md</code> already exists, the file is skipped and reported with

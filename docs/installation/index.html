@@ -976,30 +976,28 @@
 <p>The <code>all</code> extra currently installs the same set as <code>docling</code>.</p>
 <h3 id="install-from-a-checkout">Install from a checkout<a aria-label="Permanent link" class="headerlink" href="#install-from-a-checkout" title="Permanent link">&para;</a></h3>
 <ol>
-<li>
-<p>Clone the repository and enter it:</p>
+<li>Clone the repository and enter it:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-pdf3md.git
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-pdf3md
 </code></pre></div>
-</li>
-<li>
-<p>Create the environment:</p>
+<ol>
+<li>Create the environment:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>uv<span class="w"> </span>sync
 </code></pre></div>
-</li>
-<li>
-<p>Run the CLI from the checkout:</p>
+<ol>
+<li>Run the CLI from the checkout:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uv<span class="w"> </span>run<span class="w"> </span>vexy-pdf3md<span class="w"> </span>--help
 </code></pre></div>
-</li>
-<li>
-<p>Optional: install the checkout as a CLI that works outside the repository:</p>
+<ol>
+<li>Optional: install the checkout as a CLI that works outside the repository:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>.
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># or, with Docling:</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">'.[docling]'</span>
 </code></pre></div>
-</li>
-</ol>
 <h2 id="commands-installed">Commands installed<a aria-label="Permanent link" class="headerlink" href="#commands-installed" title="Permanent link">&para;</a></h2>
 <p>The package installs the same command under two names:</p>
 <ul>
